@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<!-- IMPORTAR ETIQUETAS DE THYMELEAF -->
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+
+<!-- CDN BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<!-- CDN ICONS BOOTSTRAP-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<meta charset="UTF-8">
+<title>Inicio</title>
+</head>
+<body>
+<div class="container mt-4">
+	<a th:href="@{/new}" class="btn btn-outline-primary">
+	<i class="bi bi-floopy me-2"></i>
+	Agregar Nueva Persona</a>
+	
+	<a th:href="@{/listar}" class="btn btn-outline-info" style="margin-left: 20px;">
+	<i class="bi bi-list-ul me-2"></i>
+	Listado de Personas </a>
+	
+</div>
+<br><br>
+<h4 style="margin: center"> Listado de Personas</h4>
+<br>
+<table class="table table-dark table-stripped">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>NOMBRE</th>
+			<th>TELEFONO</th>
+			<th>ACCIONES</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="p:${personas}">
+			<td th:text="${p.id}"></td>
+			<td th:text="${p.nombre}"></td>
+			<td th:text="${p.telefono}"></td>
+			<td>
+				<a th:href="@{/editar/}+${p.id}" class="btn btn-outline-warning">
+				<i class="bi bi-pencil-square"></i>Editar</a>
+				<a th:onclick="eliminar([[${p.id}]])" class="btn btn-outline-danger"
+				style="margin-left: 20px;">
+				<i class="bi bi-trash-fill"></i>
+				Eliminar</a>
+			</td>
+	</tbody>
+</table>
+
+<!-- CDN QUERY -->
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+
+<!-- CDN SEETALERT -->
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<!-- IMPORTAR FUNCIONES DE JAVA SCRIPT PARA ELIMINAR PERSONA -->
+<script type="text/javascript" src="funciones.js"></script>
+
+</body>
+</html>
